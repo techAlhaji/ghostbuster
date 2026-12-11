@@ -1,0 +1,286 @@
+{
+  "version": "2.0",
+  "scope": "Behavioral Fraud & Social-Engineering Playbook",
+  "patterns": [
+    {
+      "id": "account_suspension_phishing",
+      "name": "Account Suspension & Credential Phishing",
+      "category": "phishing",
+      "risk_weight": 35,
+      "keywords": [
+        "bvn",
+        "nin",
+        "account will be suspended",
+        "will be blocked",
+        "deactivated",
+        "permanent restriction",
+        "re-verify",
+        "revalidate",
+        "update your account",
+        "within 12 hours",
+        "within 24 hours",
+        "regulatory directive",
+        "avoid restriction"
+      ],
+      "tactics": [
+        "Artificial urgency threatening imminent account freeze or deactivation",
+        "Impersonation of a financial institution or regulator",
+        "External verification link or unofficial mobile number"
+      ],
+      "explanation": "Legitimate financial institutions never send unsolicited SMS links demanding urgent identity re-verification or credentials to prevent an account freeze."
+    },
+    {
+      "id": "advance_fee_employment",
+      "name": "Advance-Fee Employment & Interview Trap",
+      "category": "employment_fraud",
+      "risk_weight": 30,
+      "keywords": [
+        "shortlisted",
+        "interview invite",
+        "invitation passcode",
+        "passcode",
+        "training fee",
+        "medical test fee",
+        "verification fee",
+        "registration fee",
+        "immediate employment",
+        "graduate trainee",
+        "come with your cv",
+        "pay before entering"
+      ],
+      "tactics": [
+        "Unsolicited interview invite for an unapplied role",
+        "Pressure to attend on very short notice with an arbitrary passcode",
+        "Upfront payment demanded for medical screening, training, or ID processing"
+      ],
+      "explanation": "Fraudulent recruiters send mass interview invitations with short deadlines and require candidates to pay upfront verification, medical, or training fees."
+    },
+    {
+      "id": "overpayment_reversal_trick",
+      "name": "Accidental Overpayment & Reversal Scam",
+      "category": "fake_alert",
+      "risk_weight": 35,
+      "keywords": [
+        "sent by mistake",
+        "wrong transfer",
+        "overpaid",
+        "extra zero",
+        "refund the balance",
+        "send back",
+        "reverse",
+        "network is bad",
+        "network is slow",
+        "pending credit",
+        "check your sms",
+        "i have been debited",
+        "debit alert"
+      ],
+      "tactics": [
+        "Claims an accidental overpayment was transferred",
+        "Supplies a forged SMS or receipt while pressuring for an immediate refund",
+        "Blames slow bank networks so the recipient refunds before checking their live ledger"
+      ],
+      "explanation": "Attackers pair a fabricated credit alert with a claim of accidental overpayment, pressuring the recipient to transfer real funds to a third-party account before checking their actual banking app balance."
+    },
+    {
+      "id": "spoofed_credit_alert",
+      "name": "Spoofed Credit Alert SMS Format",
+      "category": "fake_alert",
+      "risk_weight": 30,
+      "keywords": [
+        "credit alert",
+        "acct:",
+        "amt:",
+        "avail bal",
+        "desc:",
+        "transfer successful",
+        "credited with",
+        "pending network",
+        "release the item",
+        "release the goods"
+      ],
+      "tactics": [
+        "Mimics standard credit alert SMS templates from unofficial sender channels",
+        "Inconsistent currency formatting, balance math, or timestamps",
+        "No matching settled entry inside the official mobile banking ledger"
+      ],
+      "explanation": "SMS alerts and transfer screenshots can be trivially forged. Always verify settled funds directly inside your official banking app or USSD balance check."
+    },
+    {
+      "id": "otp_code_hijack",
+      "name": "One-Time Verification Code (OTP) Hijack",
+      "category": "account_takeover",
+      "risk_weight": 35,
+      "keywords": [
+        "6-digit code",
+        "verification code",
+        "otp",
+        "sent to your phone by mistake",
+        "forward the code",
+        "read out the code",
+        "group admin",
+        "meeting code"
+      ],
+      "tactics": [
+        "Impersonates a trusted contact or group administrator",
+        "Requests a 6-digit SMS code claimed to have been sent in error",
+        "Uses the code to hijack messaging accounts or authorize transfers"
+      ],
+      "explanation": "Never share a one-time verification code or PIN with anyone, even if the request appears to come from a familiar contact whose account may have been compromised."
+    },
+    {
+      "id": "fake_grant_forwarding_bait",
+      "name": "Fake Relief / Grant Viral Forwarding Bait",
+      "category": "phishing",
+      "risk_weight": 30,
+      "keywords": [
+        "palliative",
+        "relief grant",
+        "empowerment grant",
+        "claim your grant",
+        "free cash relief",
+        "share to 10 groups",
+        "share with 5 friends",
+        "processing fee",
+        "apply before midnight"
+      ],
+      "tactics": [
+        "Promises free cash grants or zero-interest relief disbursements",
+        "Requires viral forwarding to multiple contacts or groups",
+        "Harvests identity and banking details on unofficial domains"
+      ],
+      "explanation": "Fake relief campaigns use viral sharing requirements and lookalike portals to collect sensitive personal data or extract upfront processing fees."
+    },
+    {
+      "id": "fake_delivery_customs_fee",
+      "name": "Fake Courier & Customs Clearance Fee",
+      "category": "advance_fee",
+      "risk_weight": 28,
+      "keywords": [
+        "parcel on hold",
+        "package held",
+        "customs clearance",
+        "delivery fee",
+        "incomplete address",
+        "redelivery fee",
+        "clearance charge",
+        "confirm shipping address"
+      ],
+      "tactics": [
+        "Claims an incoming shipment is held due to an address issue or fee",
+        "Uses a shortened or suspicious link to collect a small payment",
+        "Captures debit card numbers and security codes on a spoofed checkout page"
+      ],
+      "explanation": "Phishing messages masquerading as parcel notifications use small redelivery fees as bait to steal payment card credentials."
+    },
+    {
+      "id": "upfront_property_inspection_fee",
+      "name": "Upfront Property Inspection Fee Trap",
+      "category": "advance_fee",
+      "risk_weight": 26,
+      "keywords": [
+        "inspection fee",
+        "pay before inspection",
+        "registration form fee",
+        "keys with caretaker",
+        "someone else is paying",
+        "urgent rent",
+        "caution fee upfront"
+      ],
+      "tactics": [
+        "Below-market rental listing with artificial urgency",
+        "Demands an upfront transfer before allowing an in-person viewing",
+        "Creates scarcity pressure by claiming another applicant is about to pay"
+      ],
+      "explanation": "Fraudulent rental agents collect non-refundable 'inspection' or 'form' fees via instant transfer and cut off contact before any viewing takes place."
+    },
+    {
+      "id": "guaranteed_return_investment",
+      "name": "Guaranteed High-Return Investment Scheme",
+      "category": "investment_fraud",
+      "risk_weight": 32,
+      "keywords": [
+        "double your money",
+        "100% profit",
+        "within 45 minutes",
+        "within 24 hours",
+        "guaranteed roi",
+        "guaranteed return",
+        "slot remaining",
+        "withdrawal unlock fee",
+        "cashout proof"
+      ],
+      "tactics": [
+        "Promises guaranteed, unrealistic returns in hours",
+        "Displays fabricated payout screenshots as social proof",
+        "Demands escalating 'upgrade' or 'unlock' fees when victims try to withdraw"
+      ],
+      "explanation": "No legitimate investment guarantees rapid doubling of principal. Payout screenshots are routinely fabricated to recruit new deposits."
+    },
+    {
+      "id": "fake_support_impersonation",
+      "name": "Unofficial Customer Support Impersonation",
+      "category": "impersonation",
+      "risk_weight": 32,
+      "keywords": [
+        "customer care",
+        "support desk",
+        "resolve your dispense error",
+        "failed transaction",
+        "send your card details",
+        "cvv",
+        "card pin",
+        "token code",
+        "fill this complaint form"
+      ],
+      "tactics": [
+        "Redirects public support complaints to private messaging or third-party forms",
+        "Requests full card numbers, expiry dates, CVV, PINs, or hardware tokens"
+      ],
+      "explanation": "Legitimate financial support teams never request your PIN, CVV, password, or one-time token through private chats or external forms."
+    },
+    {
+      "id": "call_forwarding_sim_bait",
+      "name": "Call-Forwarding & Bonus Code Bait",
+      "category": "account_takeover",
+      "risk_weight": 26,
+      "keywords": [
+        "free 50gb",
+        "free data bonus",
+        "dial this code",
+        "sim upgrade",
+        "call forwarding",
+        "**21*",
+        "*21*",
+        "claim bonus"
+      ],
+      "tactics": [
+        "Uses free data or SIM upgrade lures to prompt dialing an MMI network code",
+        "Silently forwards incoming voice calls and audio OTP verifications to an attacker"
+      ],
+      "explanation": "Dialing unfamiliar MMI codes such as **21* activates unconditional call forwarding, letting attackers intercept voice OTPs."
+    },
+    {
+      "id": "hijacked_contact_emergency",
+      "name": "Hijacked Contact Emergency Transfer Plea",
+      "category": "social_engineering",
+      "risk_weight": 25,
+      "keywords": [
+        "my app is down",
+        "help me pay",
+        "use my friend's account",
+        "different account name",
+        "hospital emergency",
+        "i will refund tonight",
+        "don't call me now",
+        "cannot pick calls"
+      ],
+      "tactics": [
+        "Compromised messaging account requesting an urgent transfer",
+        "Supplies a third-party beneficiary name that does not match the sender",
+        "Actively discourages voice or video confirmation"
+      ],
+      "explanation": "Urgent transfer requests to an unfamiliar beneficiary name coupled with excuses to avoid a voice call strongly indicate a hijacked account."
+    }
+  ]
+}
